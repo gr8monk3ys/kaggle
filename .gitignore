@@ -30,3 +30,4 @@ medal_ops/reports/
 datasets/*/*.csv
 !datasets/github-ml-repos/*.csv
 !datasets/federal-register/*.csv
+CLAUDE.local.md
