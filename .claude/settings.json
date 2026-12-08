@@ -26,7 +26,11 @@
       "Read(*.p12)",
       "Read(*.pfx)",
       "Read(credentials.json)",
-      "Read(serviceAccount*.json)"
+      "Read(serviceAccount*.json)",
+      "Read(./kaggle.json)",
+      "Read(./**/kaggle.json)",
+      "Read(./.kaggle/**)",
+      "Read(./**/*_storage_state.json)"
     ]
   }
 }
