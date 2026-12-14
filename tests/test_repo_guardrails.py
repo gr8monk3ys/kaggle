@@ -408,3 +408,24 @@ def test_kernel_ids_that_diverge_from_their_title_are_known(repo_root):
         f"known list, so a push may rename them and strand their URLs: {surprises}. "
         "Either align the title and id, or add the slug above with its vote count."
     )
+
+
+def test_no_markdown_cell_repeats_a_prose_line():
+    """A pasted-twice paragraph publishes twice on Kaggle."""
+    offenders = []
+    for path in sorted(ROOT.rglob("*.ipynb")):
+        if ".venv" in path.parts:
+            continue
+        cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+        for index, cell in enumerate(cells):
+            if cell["cell_type"] != "markdown":
+                continue
+            lines = [line.strip() for line in "".join(cell["source"]).splitlines()]
+            prose = [line for line in lines if len(line) >= 80]
+            if len(prose) != len(set(prose)):
+                offenders.append(f"{path.relative_to(ROOT)} cell {index}")
+
+    assert not offenders, (
+        "Markdown cells repeat a paragraph, which publishes twice. "
+        f"Delete the second copy: {offenders}"
+    )
