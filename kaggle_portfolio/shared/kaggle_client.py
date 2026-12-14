@@ -665,6 +665,11 @@ class CliKaggleClient:
             return xdg / "kaggle" / "kaggle.json"
         return home_default
 
+    @staticmethod
+    def _token_path() -> Path:
+        config_dir = os.environ.get("KAGGLE_CONFIG_DIR")
+        return Path(config_dir or Path.home() / ".kaggle") / "access_token"
+
     def credentials(self) -> CredentialState:
         """Resolve credentials once, for everyone.
 
@@ -703,10 +708,16 @@ class CliKaggleClient:
 
         cfg = self._config_path()
         if not cfg.exists():
+            source = "environment-token"
+            token_file = self._token_path()
+            if not token and token_file.is_file():
+                token = token_file.read_text(encoding="utf-8").strip()
+                source = f"file:{token_file}"
+                sources.append(str(token_file))
             if token:
                 # kaggle.com's tokens carry no username; KAGGLE_USERNAME names the owner.
                 return CredentialState(
-                    Credentials(user or None, token, "environment-token"), sources
+                    Credentials(user or None, token, source), sources
                 )
             return CredentialState(
                 None, sources, f"Missing Kaggle credentials file: {cfg}"

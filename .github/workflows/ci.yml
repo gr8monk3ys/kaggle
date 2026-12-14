@@ -34,10 +34,7 @@ jobs:
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          # Test runner + libraries the suite imports at collection time.
-          # numpy/pandas/scikit-learn back the data-science modules and their tests;
-          # kaggle backs kaggle_auth_doctor / leaderboard_tracker test modules.
-          python -m pip install pytest pytest-cov pytest-mock requests pyyaml numpy pandas scikit-learn "kaggle<2" ruff
+          python -m pip install -r requirements-dev.txt
 
       - name: Verify (same entrypoint as `make verify`)
         run: bash scripts/verify.sh

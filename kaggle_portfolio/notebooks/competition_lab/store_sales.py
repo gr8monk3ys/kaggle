@@ -50,8 +50,8 @@ def _store_sales_prediction_frame(
     target = target.copy()
     history["date"] = pd.to_datetime(history["date"])
     target["date"] = pd.to_datetime(target["date"])
-    history["dow"] = history["date"].dt.dayofweek
-    target["dow"] = target["date"].dt.dayofweek
+    history["dow"] = history["date"].dt.day_of_week
+    target["dow"] = target["date"].dt.day_of_week
 
     recent_140 = history.loc[
         history["date"] >= history["date"].max() - pd.Timedelta(days=140)
@@ -146,8 +146,8 @@ def _store_sales_make_features(
     df["year"] = df["date"].dt.year
     df["month"] = df["date"].dt.month
     df["day"] = df["date"].dt.day
-    df["dayofweek"] = df["date"].dt.dayofweek
-    df["dayofyear"] = df["date"].dt.dayofyear
+    df["dayofweek"] = df["date"].dt.day_of_week
+    df["dayofyear"] = df["date"].dt.day_of_year
     df["weekofyear"] = df["date"].dt.isocalendar().week.astype(int)
     df["is_weekend"] = (df["dayofweek"] >= 5).astype(int)
     df["quarter"] = df["date"].dt.quarter
@@ -242,14 +242,14 @@ def _store_sales_history_artifacts(
         .reset_index()
     )
     family_dow_history = (
-        history.assign(dayofweek=history["date"].dt.dayofweek)
+        history.assign(dayofweek=history["date"].dt.day_of_week)
         .groupby(["family", "dayofweek"])["sales"]
         .mean()
         .rename("family_dow_mean")
         .reset_index()
     )
     store_dow_history = (
-        history.assign(dayofweek=history["date"].dt.dayofweek)
+        history.assign(dayofweek=history["date"].dt.day_of_week)
         .groupby(["store_nbr", "dayofweek"])["sales"]
         .mean()
         .rename("store_dow_mean")

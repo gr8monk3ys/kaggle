@@ -21,7 +21,7 @@ At most 3 nits per review, each prefixed `nit:`. If there are more, add one line
 
 Do not review, and do not count toward any finding:
 
-- Lockfiles: none (no `pyproject.toml` or requirements file; CI installs a fixed package list)
+- Lockfiles: none (`requirements-dev.txt` pins the gate's packages and is reviewed)
 - Generated or vendored files: `medal_ops/history/*.json` (snapshots written by `./manage.sh sync`), `datasets/github-ml-repos/*.csv` and `datasets/federal-register/*.csv` (fetched data, committed as source), and notebook outputs inside `.ipynb` files (review the code and markdown cells)
 
 ## Evidence

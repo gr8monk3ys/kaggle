@@ -67,7 +67,7 @@ Dispatch chain: `manage.sh` → `kaggle_portfolio/cli.py` → `manage_commands.m
 coverage config. The suite is fully offline — Kaggle is mocked, so no test needs
 credentials or a network.
 
-There is **no** `pyproject.toml` / `setup.py` / `requirements.txt` at the root: the package is run via `PYTHONPATH` (set by `manage.sh` and `tests/conftest.py`), not pip-installed. Test fixtures (`repo_root`, `md_cell`, `code_cell`, `write_notebook`, `write_kernel_bundle`, `write_queue_json`) live in `tests/conftest.py`.
+There is **no** `pyproject.toml` / `setup.py` at the root, only `requirements-dev.txt` (the pinned list the gate installs): the package is run via `PYTHONPATH` (set by `manage.sh` and `tests/conftest.py`), not pip-installed. Test fixtures (`repo_root`, `md_cell`, `code_cell`, `write_notebook`, `write_kernel_bundle`, `write_queue_json`) live in `tests/conftest.py`.
 
 ### Publishing & ops (`./manage.sh`, run from repo root — `./manage.sh help` lists all subcommands)
 
@@ -91,7 +91,7 @@ There is **no** `pyproject.toml` / `setup.py` / `requirements.txt` at the root: 
 
 These are checked by `tests/test_repo_guardrails.py` — a violation fails CI:
 
-- **Never commit `kaggle.json`** at the repo root. Store credentials at `~/.kaggle/kaggle.json` (`chmod 600`); copy `kaggle.json.example` as a starting point. Credentials are resolved from env tokens → env vars → `~/.kaggle/kaggle.json` → `./kaggle.json`.
+- **Never commit `kaggle.json`** at the repo root. Store credentials at `~/.kaggle/kaggle.json` (`chmod 600`); copy `kaggle.json.example` as a starting point. Credentials are resolved from env tokens → env vars → `~/.kaggle/kaggle.json` → `~/.kaggle/access_token`.
 - **No hardcoded `/Users/...` paths** in scripts (cross-platform portability).
 - **No `trust_remote_code=True`** anywhere (HuggingFace security gate).
 - **No top-level `*.py` scripts at the repo root** — new automation belongs in `kaggle_portfolio/<subpackage>/`, project code under `projects/`/`datasets/`.

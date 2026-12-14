@@ -319,6 +319,19 @@ class TestCredentials:
         (tmp_path / "kaggle.json").write_text('{"username": "u3", "key": "k3"}')
         assert CliKaggleClient().credentials().credentials.username == "u3"
 
+    def test_access_token_file_is_honoured(self, monkeypatch, tmp_path):
+        # Where the Kaggle CLI keeps the token it issues now, and where
+        # AUTH_REJECTED_HINT tells people to put it.
+        for var in ("KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY"):
+            monkeypatch.delenv(var, raising=False)
+        monkeypatch.setenv("KAGGLE_CONFIG_DIR", str(tmp_path))
+        (tmp_path / "access_token").write_text("KGAT_file\n")
+        state = CliKaggleClient().credentials()
+        assert (state.credentials.key, state.credentials.source) == (
+            "KGAT_file",
+            f"file:{tmp_path / 'access_token'}",
+        )
+
     def test_missing_credentials_reports_an_error(self, monkeypatch, tmp_path):
         for var in ("KAGGLE_API_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY"):
             monkeypatch.delenv(var, raising=False)

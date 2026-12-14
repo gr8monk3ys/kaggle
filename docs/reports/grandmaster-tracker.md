@@ -68,10 +68,10 @@ Getting Started and InClass competitions award no medals or points.
 **Medal-awarding boards in play:**
 | Competition | Teams | Deadline | Medal Difficulty | Strategy |
 |-------------|-------|----------|-----------------|----------|
+| name-that-llm | 9,442 | Jan 14, 2027 | Hard | Bronze is the top 10%. The public notebooks score within run-to-run noise of that line, so a fork only reaches the pack; our own model has to add to it |
 
-None recorded. Every board listed here previously has closed. Pick the next one
-from `./manage.sh scout --update` (its first table lists only medal-awarding
-boards).
+Pick the next one from `./manage.sh scout --update` (its first table lists only
+medal-awarding boards).
 ### Notebooks
 | Status | Target | Current |
 |--------|--------|---------|
@@ -95,17 +95,12 @@ kernel splits its audience; version the existing one instead.
 | Total votes | — | 62 |
 | Total downloads | — | 3467 |
 
-| Dataset | Votes | Downloads | Note |
-|---------|-------|-----------|------|
-| Spotify Tracks: Audio Features (50K Songs) | 23 | 309 | Silver; 27 votes from gold |
-| GitHub Repository Metrics Dataset (5K+ Repos) | 9 | 44 | Bronze |
-| Job Postings: NLP & Salary Prediction (15K) | 1 | 1 | |
-| ML/DS Interview Questions & Answers (500+) | 0 | 31 | Downloaded but not voted |
-| Synthetic E-Commerce Customer Behavior Dataset | 0 | 29 | Downloaded but not voted |
-| Other six portfolio datasets | 0 | ≤ 9 each | |
+Per-dataset votes and downloads: `./manage.sh votes` (live; a table kept here
+went stale within weeks).
 
-All eleven portfolio datasets are synthetic. That caps how useful they can be,
-which is why the next dataset should be real data.
+Two datasets are real snapshots (Federal Register, GitHub ML repos); the rest
+are synthetic, which caps how useful they can be. The next one should be real
+data too.
 ### Discussion
 | Status | Target | Current |
 |--------|--------|---------|

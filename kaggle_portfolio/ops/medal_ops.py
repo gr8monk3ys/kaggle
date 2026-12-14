@@ -188,7 +188,10 @@ def build_snapshot(content: str, today: date) -> dict[str, Any]:
     ) -> int | None:
         if key not in current or req_key not in req:
             return None
-        return max(0, req[req_key] - int(current[key]))
+        # A higher medal satisfies a lower requirement.
+        higher = {"bronze": ("silver", "gold")}.get(key, ())
+        have = sum(int(current.get(k, 0)) for k in (key, *higher))
+        return max(0, req[req_key] - have)
 
     category_summary = {
         "competitions": {

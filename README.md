@@ -34,14 +34,15 @@ Linux, macOS or WSL with Python 3.11:
 ```bash
 git clone https://github.com/gr8monk3ys/kaggle.git && cd kaggle
 python3 -m venv .venv && . .venv/bin/activate
-pip install pytest pytest-cov pytest-mock requests pyyaml numpy pandas scikit-learn "kaggle<2"
+pip install -r requirements-dev.txt
 ./manage.sh build-datasets      # dataset CSVs are generated, not committed
 python -m pytest -q
 ```
 
 For anything that talks to Kaggle, create a token at
 [kaggle.com/settings](https://www.kaggle.com/settings) → API → *Create New
-Token*, save it as `~/.kaggle/kaggle.json`, and `chmod 600` it. Never commit it.
+Token*, save it as `~/.kaggle/access_token` (or the older `~/.kaggle/kaggle.json`),
+and `chmod 600` it. Never commit it.
 
 ## Commands
 

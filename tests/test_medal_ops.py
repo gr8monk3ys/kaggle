@@ -86,6 +86,19 @@ def test_build_snapshot_extracts_core_metrics():
     assert snapshot["categories"]["discussion"]["gold_goal"] == 50
 
 
+def test_expert_gap_counts_silver_and_gold_as_bronze():
+    # A higher medal satisfies a lower requirement: one silver and one bronze
+    # leave a dataset one medal short of Expert's three, not two.
+    tracker = SAMPLE_TRACKER.replace(
+        "| Silver medals (20+ votes) | — | 0 |\n| Bronze medals (5+ votes) | — | 0 |\n| Total votes | — | 0 |",
+        "| Silver medals (20+ votes) | — | 1 |\n| Bronze medals (5+ votes) | — | 1 |\n| Total votes | — | 0 |",
+    )
+    assert tracker != SAMPLE_TRACKER
+    snapshot = medal_ops.build_snapshot(tracker, today=date(2026, 2, 22))
+
+    assert snapshot["categories"]["datasets"]["expert_bronze_gap"] == 1
+
+
 def test_competition_deadline_parsing_and_sorting():
     snapshot = medal_ops.build_snapshot(SAMPLE_TRACKER, today=date(2026, 2, 22))
     by_name = {item["competition"]: item for item in snapshot["active_competitions"]}

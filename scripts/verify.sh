@@ -7,8 +7,7 @@
 # Content freshness (tracker staleness) and live Kaggle probes live in the
 # scheduled Medal Ops Health monitor, not here.
 #
-# Needs: python (3.11 in CI) with pytest pytest-cov pytest-mock requests pyyaml
-# numpy pandas scikit-learn "kaggle<2", plus ripgrep (rg).
+# Needs: python (3.11 in CI) with requirements-dev.txt installed, plus ripgrep (rg).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

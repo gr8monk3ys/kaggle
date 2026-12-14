@@ -1,0 +1,11 @@
+# The one list of what the gate needs: ci.yml, scripts/verify and the README install from here.
+pytest==9.2.0
+pytest-cov==7.1.0
+pytest-mock==3.17.0
+requests==2.34.2
+pyyaml==6.0.4
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+kaggle==1.8.4
+ruff==0.17.7
