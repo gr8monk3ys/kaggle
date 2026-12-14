@@ -5,16 +5,21 @@
   "language": "python",
   "kernel_type": "notebook",
   "is_private": false,
-  "enable_gpu": false,
+  "enable_gpu": true,
   "enable_internet": false,
   "keywords": [
     "nlp",
     "text classification",
     "beginner"
   ],
-  "dataset_sources": [],
+  "dataset_sources": [
+    "crtproduction/name-that-llm-open-pool"
+  ],
   "kernel_sources": [],
   "competition_sources": [
     "name-that-llm"
+  ],
+  "model_sources": [
+    "illuminatep/deberta-v3-plain/transformers/base/1"
   ]
 }
