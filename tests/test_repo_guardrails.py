@@ -279,7 +279,6 @@ KNOWN_PUBLIC_KERNEL_SLUGS = frozenset(
         "mental-health-tech-explorer-v2",
         "nlp-classification-pipeline-tf-idf-to-bert",
         "nlp-disaster-tweets-bert-guide",
-        "optuna-tuning-a-practical-kaggle-guide",
         "playground-s6e6-stellar-classification",
         "polars-on-kaggle-the-complete-speed-guide",
         "programming-language-benchmarks-eda-v2",
