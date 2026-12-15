@@ -1,6 +1,6 @@
 # Competition Scout Report
 
-*Generated: 2026-12-07 23:09 UTC* — refresh with `./manage.sh scout --update`.
+*Generated: 2026-12-15 06:55 UTC* — refresh with `./manage.sh scout --update`.
 
 ## Competition medals (Featured and Research only)
 
@@ -9,14 +9,13 @@ Playground, Getting Started and InClass boards award no medals. Prefer
 
 | Rank | Competition | Teams | Days left | Bronze if top | Score |
 |------|-------------|-------|-----------|---------------|-------|
-| 1 | name-that-llm | 8531 | 38 | 853 (10%) | 79 |
-| 2 | nfl-big-data-bowl-2027 | 950 | 30 | 100 (11%) | 73 |
-| 3 | generalist-gaming-agent | 1992 | 84 | 199 (10%) | 73 |
-| 4 | google-verifiable-quantum-circuit-compilation | 4389 | 44 | 438 (10%) | 73 |
-| 5 | santa-2026 | 4911 | 52 | 491 (10%) | 73 |
-| 6 | physical-engineerings-last-exam | 210 | 29 | 84 (40%) | 67 |
-| 7 | 5-day-ai-evaluation-intensive-course-with-google | 0 | 52 | 0 | 60 |
-| 8 | enveda-CASMI26-molecule-id-mass-spectra | 7078 | 7 | 707 (10%) | 27 |
+| 1 | name-that-llm | 9608 | 30 | 960 (10%) | 79 |
+| 2 | generalist-gaming-agent | 2717 | 76 | 271 (10%) | 73 |
+| 3 | google-verifiable-quantum-circuit-compilation | 4871 | 36 | 487 (10%) | 73 |
+| 4 | santa-2026 | 5990 | 44 | 599 (10%) | 73 |
+| 5 | physical-engineerings-last-exam | 275 | 21 | 100 (36%) | 66 |
+| 6 | 5-day-ai-evaluation-intensive-course-with-google | 0 | 45 | 0 | 60 |
+| 7 | nfl-big-data-bowl-2027 | 1111 | 22 | 111 (10%) | 58 |
 
 ## Notebook votes (any active board)
 
@@ -25,13 +24,13 @@ route to notebook medals, whether or not the board itself awards any.
 
 | Rank | Competition | Category | Teams | Days left | Score |
 |------|-------------|----------|-------|-----------|-------|
-| 1 | squares-in-squares | Playground | 2891 | 223 | 72 |
-| 2 | generalist-gaming-agent | Research | 1992 | 84 | 72 |
-| 3 | name-that-llm | Featured | 8531 | 38 | 70 |
-| 4 | santa-2026 | Featured | 4911 | 52 | 68 |
-| 5 | google-verifiable-quantum-circuit-compilation | Featured | 4389 | 44 | 68 |
-| 6 | the-pokemon-company-ptcg-ai-battle-challenge-playground | Playground | 988 | 32 | 65 |
-| 7 | playground-series-s6e12 | Playground | 1045 | 24 | 58 |
-| 8 | nfl-big-data-bowl-2027 | Featured | 950 | 30 | 58 |
-| 9 | physical-engineerings-last-exam | Featured | 210 | 29 | 55 |
-| 10 | 5-day-ai-evaluation-intensive-course-with-google | Featured | 0 | 52 | 50 |
+| 1 | squares-in-squares | Playground | 3135 | 215 | 72 |
+| 2 | generalist-gaming-agent | Research | 2717 | 76 | 72 |
+| 3 | santa-2026 | Featured | 5990 | 44 | 69 |
+| 4 | google-verifiable-quantum-circuit-compilation | Featured | 4871 | 36 | 68 |
+| 5 | name-that-llm | Featured | 9608 | 30 | 63 |
+| 6 | playground-series-s6e12 | Playground | 1800 | 16 | 59 |
+| 7 | nfl-big-data-bowl-2027 | Featured | 1111 | 22 | 58 |
+| 8 | the-pokemon-company-ptcg-ai-battle-challenge-playground | Playground | 1066 | 24 | 58 |
+| 9 | physical-engineerings-last-exam | Featured | 275 | 21 | 55 |
+| 10 | 5-day-ai-evaluation-intensive-course-with-google | Featured | 0 | 45 | 50 |
