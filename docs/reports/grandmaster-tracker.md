@@ -1,7 +1,7 @@
 # Kaggle Grandmaster Tracker
 
 **Profile:** [kaggle.com/lorenzoscaturchio](https://www.kaggle.com/lorenzoscaturchio)
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-15
 
 > The counts below are from the last live sync (`./manage.sh sync`).
 > Discussion has no API and is read by hand from the profile.
@@ -76,7 +76,7 @@ boards).
 | Status | Target | Current |
 |--------|--------|---------|
 | Tier | Grandmaster (15 gold) | Novice |
-| Total notebooks | — | 80 (on Kaggle) |
+| Total notebooks | — | 81 (on Kaggle) |
 | Gold medals (50+ votes) | 15 | 0 |
 | Silver medals (20+ votes) | — | 0 |
 | Bronze medals (5+ votes) | — | 4 |
@@ -93,7 +93,7 @@ kernel splits its audience; version the existing one instead.
 | Silver medals (20+ votes) | — | 1 |
 | Bronze medals (5+ votes) | — | 1 |
 | Total votes | — | 62 |
-| Total downloads | — | 3467 |
+| Total downloads | — | 3538 |
 
 | Dataset | Votes | Downloads | Note |
 |---------|-------|-----------|------|
