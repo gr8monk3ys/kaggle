@@ -894,6 +894,7 @@ COMMANDS = [
         "Sync tracker metrics from live Kaggle CLI data and record a snapshot",
         module="kaggle_portfolio.ops.medal_ops",
         fixed_args=("sync",),
+        requires_kaggle=True,
     ),
     Command(
         "doctor",
@@ -940,6 +941,7 @@ COMMANDS = [
         "Scout active competitions ranked by medal opportunity",
         module="kaggle_portfolio.notebooks.competition_scout",
         args="[--update]",
+        requires_kaggle=True,
     ),
     Command(
         "create-competition-entry",
@@ -996,8 +998,17 @@ def main(argv: list[str] | None = None, deps_override: Deps | None = None) -> in
     if "--dry-run" in argv and active.effects:
         active = active.with_effects(False)
 
+    # Asking how a command works must never run it. Modules have argparse for
+    # this; the handlers ignore flags they don't know, so `push-nb --help` used
+    # to publish every notebook.
+    wants_help = "-h" in argv or "--help" in argv
+    if wants_help and command.requires_kaggle and command.handler is not None:
+        print(f"Usage: ./manage.sh {command.name} {command.args}".rstrip())
+        print(command.description)
+        return 0
+
     try:
-        if command.requires_kaggle:
+        if command.requires_kaggle and not wants_help:
             ensure_kaggle_ready()
         return command.run(argv, active)
     except CommandError as exc:
@@ -1005,3 +1016,6 @@ def main(argv: list[str] | None = None, deps_override: Deps | None = None) -> in
         # inside one does not terminate the interpreter the others share.
         print(f"{RED}{exc}{RESET}", file=sys.stderr)
         return exc.exit_code
+    except KaggleError as exc:
+        print(f"{RED}{exc}{RESET}", file=sys.stderr)
+        return 1

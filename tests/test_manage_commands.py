@@ -11,6 +11,7 @@ from kaggle_portfolio.shared.kaggle_client import (
     CredentialState,
     Credentials,
     FakeKaggleClient,
+    KaggleError,
 )
 from kaggle_portfolio.shared.errors import CommandError
 
@@ -205,6 +206,46 @@ class TestDryRunReachesLocalHandlers:
         assert manage_commands.deps() is original, (
             "the effects-gated Deps must not leak past the command that used it"
         )
+
+
+class TestDispatchFailures:
+    def test_a_kaggle_failure_is_a_message_not_a_traceback(
+        self, tmp_path: Path, capsys
+    ):
+        _use(tmp_path, fail_with=KaggleError("Kaggle said no"))
+
+        assert manage_commands.main(["sync", "--dry-run"]) == 1
+        assert "Kaggle said no" in capsys.readouterr().err
+
+    @pytest.mark.parametrize("command", ["sync", "scout"])
+    def test_live_commands_ask_for_missing_credentials(
+        self, tmp_path: Path, capsys, command: str
+    ):
+        """Not "credentials rejected, rotate the key": there is no key yet."""
+        _use(tmp_path, credentials_state=CredentialState(None, [], "none"))
+
+        assert manage_commands.main([command]) == 1
+        assert "Kaggle credentials not found" in capsys.readouterr().err
+
+    def test_help_on_a_publishing_command_publishes_nothing(
+        self, tmp_path: Path, capsys
+    ):
+        _notebook(tmp_path, "projects/demo")
+        client = FakeKaggleClient()
+        manage_commands.set_deps(Deps.for_test(tmp_path, client=client))
+
+        assert manage_commands.main(["push-nb", "--help"]) == 0
+        assert client.calls == []
+        assert "./manage.sh push-nb" in capsys.readouterr().out
+
+    def test_help_needs_no_credentials(self, tmp_path: Path, capsys):
+        _use(tmp_path, credentials_state=CredentialState(None, [], "none"))
+
+        with pytest.raises(SystemExit) as exited:
+            manage_commands.main(["leaderboard", "--help"])
+
+        assert exited.value.code == 0
+        assert "report" in capsys.readouterr().out
 
 
 def _dataset_script(root: Path, name: str, body: str) -> Path:
