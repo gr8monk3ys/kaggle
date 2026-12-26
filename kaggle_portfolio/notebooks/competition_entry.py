@@ -370,9 +370,9 @@ print("Baseline model — implement based on competition requirements")""")
     cells.append(md("## 7. Submission <a id='submission'></a>"))
     cells.append(
         code("""# TODO: Generate predictions and create submission
-# submission = pd.DataFrame({{'id': test['id'], 'target': predictions}})
+# submission = pd.DataFrame({'id': test['id'], 'target': predictions})
 # submission.to_csv('submission.csv', index=False)
-# print(f"Submission shape: {{submission.shape}}")
+# print(f"Submission shape: {submission.shape}")
 print("Submission scaffold — fill in after baseline model is complete")""")
     )
 
@@ -427,7 +427,7 @@ def create_entry(
     entry_dir = competition_entry_dir(slug)
     if entry_dir.exists():
         print(
-            f"  {YELLOW}Directory {entry_dir.relative_to(ROOT)}/ already exists — updating notebook{RESET}"
+            f"  {YELLOW}Directory {entry_dir.relative_to(ROOT)}/ already exists — adding what is missing{RESET}"
         )
     else:
         entry_dir.mkdir(parents=True)
@@ -446,9 +446,12 @@ def create_entry(
 
     # Generate notebook
     code_file = meta.get("code_file", f"{slug}_eda.ipynb")
-    cells = _generate_cells(slug, title, category, gpu)
-    write_notebook(cells, str(entry_dir / "stub.py"), code_file)
-    print(f"  {GREEN}{code_file}{RESET} — {len(cells)} cells")
+    if (entry_dir / code_file).exists():
+        print(f"  {YELLOW}{code_file} already exists — skipping{RESET}")
+    else:
+        cells = _generate_cells(slug, title, category, gpu)
+        write_notebook(cells, str(entry_dir / "stub.py"), code_file)
+        print(f"  {GREEN}{code_file}{RESET} — {len(cells)} cells")
 
     if push:
         outcome = client.push_kernel(entry_dir)
@@ -483,8 +486,8 @@ def main(argv: list[str] | None = None, deps: Deps | None = None) -> int:
     ok = create_entry(deps.client, args.slug, gpu=args.gpu, push=args.push)
 
     if ok:
-        print(f"\n{GREEN}Entry created!{RESET}")
-        print(f"  Directory: {args.slug}/")
+        print(f"\n{GREEN}Entry ready!{RESET}")
+        print(f"  Directory: {COMPETITIONS_DIR}/{args.slug}/")
         print("  Next: edit the notebook, then run:")
         print(f"  ./manage.sh push {args.slug}")
     return 0 if ok else 1
