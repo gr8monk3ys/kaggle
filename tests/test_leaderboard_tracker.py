@@ -86,6 +86,44 @@ class TestComputeStanding:
         assert s["rank"] == 1
         assert s["in_bronze_zone"] is True
 
+    @pytest.mark.parametrize(
+        ("rank", "teams", "expected"),
+        [
+            (40, 100, True),
+            (41, 100, False),
+            (100, 500, True),
+            (101, 500, False),
+            (1400, 14000, True),
+            (1401, 14000, False),
+        ],
+    )
+    def test_bronze_zone_follows_kaggles_thresholds(self, rank, teams, expected):
+        """The table in grandmaster-tracker.md, not a flat top 40%."""
+        board = [LeaderboardEntry(rank, "me", 0.5)]
+        s = lb.compute_standing(board, "me", team_count=teams)
+        assert s["in_bronze_zone"] is expected
+
+    def test_boards_without_medals_have_no_bronze_zone(self, tmp_path):
+        """Getting Started, Playground and InClass boards award nothing."""
+        entered = [
+            Competition.from_row(r)
+            for r in parse_csv(
+                "ref,title,category,teamCount\n"
+                "titanic,T,Getting Started,100\n"
+                "real-one,R,Featured,100\n"
+            )
+        ]
+        client = _client(
+            entered=entered, leaderboards={"titanic": BOARD, "real-one": BOARD}
+        )
+        snapshot = lb.build_standings(
+            _deps(tmp_path, client),
+            "lorenzoscaturchio",
+            lb.fetch_entered_competitions(client),
+        )
+        zones = {s["competition"]: s["in_bronze_zone"] for s in snapshot["standings"]}
+        assert zones == {"titanic": False, "real-one": True}
+
     def test_team_count_defaults_to_row_count(self):
         assert lb.compute_standing(BOARD, "alpha")["team_count"] == 3
 
@@ -101,7 +139,7 @@ class TestFetches:
             ]
         )
         assert lb.fetch_entered_competitions(client) == [
-            {"slug": "titanic", "team_count": 14000}
+            {"slug": "titanic", "team_count": 14000, "awards_medals": False}
         ]
 
     def test_fetch_entered_tolerates_kaggle_failure(self, capsys):

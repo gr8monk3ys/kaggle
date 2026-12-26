@@ -22,14 +22,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from kaggle_portfolio.notebooks.competition_scout import awards_medals, bronze_cutoff
 from kaggle_portfolio.shared.deps import Deps
 from kaggle_portfolio.shared.kaggle_client import (
     KaggleClient,
     KaggleError,
     LeaderboardEntry,
 )
-
-BRONZE_TOP_FRACTION = 0.40  # approximate bronze zone: top 40% of teams
 
 GREEN = "\033[0;32m"
 YELLOW = "\033[0;33m"
@@ -50,11 +49,13 @@ def compute_standing(
     *,
     owner_scores: set[float] | None = None,
     team_count: int | None = None,
+    medals: bool = True,
 ) -> dict[str, Any]:
     """Find the owner's rank within ordered leaderboard rows.
 
     Matches by teamName (case-insensitive) first; if not found and owner_scores is
     given, matches the first row whose score is one of the owner's submission scores.
+    ``medals`` is False for boards that award none, which have no bronze zone.
     """
     owner_l = (owner or "").strip().lower()
     rank: int | None = None
@@ -84,7 +85,7 @@ def compute_standing(
     if rank is not None and total:
         top_fraction = rank / total
         percentile = round((total - rank + 1) / total * 100, 1)
-        in_bronze = top_fraction <= BRONZE_TOP_FRACTION
+        in_bronze = medals and rank <= bronze_cutoff(total)
 
     return {
         "rank": rank,
@@ -97,7 +98,7 @@ def compute_standing(
 
 
 def fetch_entered_competitions(client: KaggleClient) -> list[dict[str, Any]]:
-    """Return ``[{'slug':…, 'team_count': int|None}, …]`` for entered competitions.
+    """Slug, team count and whether medals are awarded, per entered competition.
 
     Now paginated. This previously read only the first page, silently truncating
     once more than a page of competitions had been entered.
@@ -108,7 +109,11 @@ def fetch_entered_competitions(client: KaggleClient) -> list[dict[str, Any]]:
         print(f"{YELLOW}kaggle call failed{RESET}: {exc}", file=sys.stderr)
         return []
     return [
-        {"slug": comp.slug, "team_count": comp.team_count or None}
+        {
+            "slug": comp.slug,
+            "team_count": comp.team_count or None,
+            "awards_medals": awards_medals(comp),
+        }
         for comp in competitions
         if comp.slug
     ]
@@ -145,6 +150,7 @@ def build_standings(
             owner,
             owner_scores=fetch_owner_scores(deps.client, slug),
             team_count=comp.get("team_count"),
+            medals=comp["awards_medals"],
         )
         standing["competition"] = slug
         standings.append(standing)
