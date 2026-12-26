@@ -26,7 +26,7 @@ Expected:
 - `validate` ends with `Checked 67 files — 0 error(s)` (the count grows with the
   repo). On a fresh clone it fails with `resource path ... not found` until
   `build-datasets` has run.
-- `digest` prints a `Grandmaster digest` message built from `medal_ops/history/`.
+- `digest` prints a `Kaggle digest` message built from `medal_ops/history/`.
 - `help` starts with `Usage: ./manage.sh <command> [options]`.
 
 For the full gate run `./scripts/verify` (about 4 minutes): guardrails, ruff,

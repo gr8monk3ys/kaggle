@@ -15,7 +15,7 @@ from kaggle_portfolio.shared.errors import CommandError
 
 
 SAMPLE_TRACKER = """
-# Kaggle Grandmaster Tracker
+# Kaggle progress tracker
 **Last Updated:** 2026-01-25
 
 ## Tier Requirements

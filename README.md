@@ -7,10 +7,10 @@
 The notebooks, datasets and competition entries behind
 [kaggle.com/lorenzoscaturchio](https://www.kaggle.com/lorenzoscaturchio), plus
 `kaggle_portfolio/`, a small tested package that validates and publishes them,
-scouts competitions, and keeps an honest record of progress.
+scouts competitions, and records progress.
 
 Where things stand, and the gap to each next tier:
-[docs/reports/grandmaster-tracker.md](./docs/reports/grandmaster-tracker.md).
+[progress tracker](./docs/reports/grandmaster-tracker.md).
 
 ## Layout
 
