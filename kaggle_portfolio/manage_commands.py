@@ -999,10 +999,10 @@ def main(argv: list[str] | None = None, deps_override: Deps | None = None) -> in
         active = active.with_effects(False)
 
     # Asking how a command works must never run it. Modules have argparse for
-    # this; the handlers ignore flags they don't know, so `push-nb --help` used
-    # to publish every notebook.
+    # this, and usability-tracker forwards to one; the other handlers ignore or
+    # misread flags, so `push-nb --help` used to publish every notebook.
     wants_help = "-h" in argv or "--help" in argv
-    if wants_help and command.requires_kaggle and command.handler is not None:
+    if wants_help and command.handler not in (None, cmd_usability_tracker):
         print(f"Usage: ./manage.sh {command.name} {command.args}".rstrip())
         print(command.description)
         return 0

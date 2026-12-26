@@ -238,6 +238,15 @@ class TestDispatchFailures:
         assert client.calls == []
         assert "./manage.sh push-nb" in capsys.readouterr().out
 
+    @pytest.mark.parametrize("command", ["validate", "build-datasets"])
+    def test_help_is_not_read_as_a_folder_or_dataset_name(
+        self, tmp_path: Path, capsys, command: str
+    ):
+        _use(tmp_path)
+
+        assert manage_commands.main([command, "--help"]) == 0
+        assert f"./manage.sh {command}" in capsys.readouterr().out
+
     def test_help_needs_no_credentials(self, tmp_path: Path, capsys):
         _use(tmp_path, credentials_state=CredentialState(None, [], "none"))
 
