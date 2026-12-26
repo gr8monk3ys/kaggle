@@ -66,7 +66,7 @@ client refuses an incomplete folder whichever command asks.
 | Command | Does |
 |---------|------|
 | `scout [--update]` | Ranks live boards twice: for competition medals (Featured and Research only) and for notebook votes (any active board) |
-| `create-competition-entry <slug>` | Scaffolds a starter notebook and metadata for a competition |
+| `create-competition-entry <slug>` | Scaffolds a starter notebook and metadata for a competition; files that already exist are left alone |
 | `competition-lab <slug>` | Runs a local cross-validated benchmark and can write or submit a submission |
 | `leaderboard record\|report` | Records your rank on entered competitions over time |
 | `link-competition <dir> <slug>` | Attaches a notebook to a competition and republishes it |

@@ -3,6 +3,8 @@
 import json
 from unittest.mock import patch
 
+import pandas as pd
+
 from kaggle_portfolio.notebooks import competition_entry as entry
 from kaggle_portfolio.shared.kaggle_client import (
     Competition,
@@ -177,6 +179,15 @@ class TestGenerateCells:
                 assert cell["cell_type"] in ("markdown", "code")
 
 
+def test_submission_hint_is_valid_python_once_uncommented():
+    cells = entry._generate_cells("c", "C", "tabular", False)
+    hint = "".join(cells[-1]["source"]).splitlines()
+    line = next(line[2:] for line in hint if line.startswith("# submission ="))
+    scope = {"pd": pd, "test": {"id": [1, 2]}, "predictions": [0, 1]}
+    exec(line, scope)
+    assert list(scope["submission"].columns) == ["id", "target"]
+
+
 # ---------------------------------------------------------------------------
 # End-to-end directory creation
 # ---------------------------------------------------------------------------
@@ -239,6 +250,18 @@ class TestCreateEntry:
 
         # But notebook should be created
         assert (entry_dir / "notebook.ipynb").exists()
+
+    @patch("kaggle_portfolio.notebooks.competition_entry.fetch_competition_info")
+    def test_existing_notebook_is_never_overwritten(self, mock_fetch, tmp_path):
+        """The .ipynb is the source: a second run must not replace written work."""
+        mock_fetch.return_value = None
+        with patch.object(entry, "ROOT", tmp_path):
+            assert entry.create_entry(FakeKaggleClient(), "my-comp")
+            notebook = tmp_path / "projects/competitions/my-comp/my-comp_eda.ipynb"
+            notebook.write_text("my finished work", encoding="utf-8")
+            assert entry.create_entry(FakeKaggleClient(), "my-comp")
+
+        assert notebook.read_text(encoding="utf-8") == "my finished work"
 
     def test_fetched_title_used(self, tmp_path):
         # Seed the fake rather than mocking the lookup: a mock returning a dict
