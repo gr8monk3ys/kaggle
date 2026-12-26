@@ -1,4 +1,4 @@
-# Kaggle Grandmaster Tracker
+# Kaggle progress tracker
 
 **Profile:** [kaggle.com/lorenzoscaturchio](https://www.kaggle.com/lorenzoscaturchio)
 **Last Updated:** 2026-12-15

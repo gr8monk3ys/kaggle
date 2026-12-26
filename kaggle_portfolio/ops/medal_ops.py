@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Medal operations tooling for Kaggle Grandmaster execution."""
+"""Medal tracking and publishing checks for the Kaggle portfolio."""
 
 from __future__ import annotations
 
@@ -374,7 +374,7 @@ def _fmt_delta(value: int | None) -> str:
 
 
 def generate_digest(snapshots: list[dict[str, Any]]) -> str:
-    """Compose a one-message daily Grandmaster digest (Markdown) from snapshot history.
+    """Compose a one-message daily Kaggle digest (Markdown) from snapshot history.
 
     Pure function: takes the chronological snapshot list, returns a Markdown string.
     """
@@ -384,7 +384,7 @@ def generate_digest(snapshots: list[dict[str, Any]]) -> str:
     current = snapshots[-1]
     previous = snapshots[-2] if len(snapshots) >= 2 else None
     lines = [
-        f"\U0001f4ca *Grandmaster digest — {current.get('generated_on', '?')}*",
+        f"\U0001f4ca *Kaggle digest — {current.get('generated_on', '?')}*",
         "",
     ]
 
@@ -747,7 +747,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Warn when tracker staleness exceeds this threshold (default: 7).",
     )
     digest_parser = subparsers.add_parser(
-        "digest", help="Print a one-message daily Grandmaster digest to stdout."
+        "digest", help="Print a one-message daily Kaggle digest to stdout."
     )
     add_shared_cli_args(digest_parser, is_subparser=True)
     return parser.parse_args(argv)

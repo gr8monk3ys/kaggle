@@ -885,7 +885,7 @@ COMMANDS = [
     ),
     Command(
         "digest",
-        "Print a one-message daily Grandmaster digest",
+        "Print a one-message daily Kaggle digest",
         module="kaggle_portfolio.ops.medal_ops",
         fixed_args=("digest",),
     ),
