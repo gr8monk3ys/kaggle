@@ -1,31 +1,47 @@
-# Kaggle Portfolio
+# Kaggle
+
+The notebooks, datasets and competition entries behind [kaggle.com/lorenzoscaturchio](https://www.kaggle.com/lorenzoscaturchio), and the small tested package that publishes them.
 
 [![CI](https://github.com/gr8monk3ys/kaggle/actions/workflows/ci.yml/badge.svg)](https://github.com/gr8monk3ys/kaggle/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Kaggle Profile](https://img.shields.io/badge/Kaggle-lorenzoscaturchio-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/lorenzoscaturchio)
 
-The notebooks, datasets and competition entries behind
-[kaggle.com/lorenzoscaturchio](https://www.kaggle.com/lorenzoscaturchio), plus
-`kaggle_portfolio/`, a small tested package that validates and publishes them,
-scouts competitions, and records progress.
+![Stacked area chart of US Federal Register documents published each month from January 2024 to October 2026, with two deep drops in early and late 2025](datasets/federal-register/cover.png)
 
-Where things stand, and the gap to each next tier:
-[progress tracker](./docs/reports/grandmaster-tracker.md).
+*Every document in the US Federal Register for 34 months. The two holes are the January 2025 regulatory freeze and the October 2025 shutdown. [The dataset](datasets/federal-register).*
 
-## Layout
+## Start here
+
+[**5 Ways Your Cross-Validation Lies to You**](https://www.kaggle.com/code/lorenzoscaturchio/5-ways-your-cross-validation-lies-to-you) builds five leaks on purpose. Four of them use random numbers, where an honest score has to be about 0.5:
+
+| The leak | Fake score | Honest score |
+|---|---|---|
+| Selecting features on the full dataset | 0.730 | 0.517 |
+| Target encoding without out-of-fold | 0.841 | 0.507 |
+| Random folds on grouped rows | 1.000 | 0.500 |
+| Duplicate rows split across folds | 0.756 | 0.555 |
+| Shuffled folds on a time series (R²) | 0.987 | -0.625 |
+
+**Real data.** Two datasets come from public APIs and are committed here, because the moment can't be fetched again:
+
+- [US Federal Register, 2024 to 2026](https://www.kaggle.com/datasets/lorenzoscaturchio/us-federal-register-documents-2024-2026): 76,223 rules, proposed rules, notices and presidential documents
+- [GitHub ML and AI repositories](https://www.kaggle.com/datasets/lorenzoscaturchio/github-ml-ai-repositories-2026): 7,636 repositories with 500 stars or more, across 20 topics
+
+**Generated data.** The other eleven datasets come from seeded scripts, so they rebuild byte for byte and their CSVs aren't committed. The synthetic ones say so in their README. Use them to learn a method, never to learn about the world.
+
+[Where things stand](docs/reports/grandmaster-tracker.md), with the gap to each next tier. Nothing here votes, follows or posts by itself. [An earlier version did](docs/adr/0007-no-automated-engagement.md), and it earned about one vote a notebook.
+
+## What's in the repo
 
 | Path | What lives there |
-|------|------------------|
-| `projects/competitions/` | One folder per competition entry: the `.ipynb` and its `kernel-metadata.json` |
-| `projects/educational/` | Teaching notebooks, one per folder |
-| `datasets/` | One folder per published dataset: metadata, README, `explore.ipynb`, and the script that produces the data |
-| `kaggle_portfolio/` | The package behind `./manage.sh` |
-| `docs/reports/` | The tracker and the competition scout report |
-| `docs/adr/` | Architecture decisions, including [why nothing here votes, follows or posts automatically](./docs/adr/0007-no-automated-engagement.md) |
-| `medal_ops/history/` | Snapshots `sync` records, so `digest` can show change over time |
+|---|---|
+| [`projects/educational/`](projects/educational) | 28 teaching notebooks, one per folder |
+| [`projects/competitions/`](projects/competitions) | one folder per competition entry |
+| [`datasets/`](datasets) | 13 datasets: metadata, README, `explore.ipynb`, and the script that makes the data |
+| [`kaggle_portfolio/`](kaggle_portfolio) | the package behind `./manage.sh` |
+| [`docs/reports/`](docs/reports) | the tracker, and the competition scout's report |
+| [`docs/adr/`](docs/adr) | decisions |
+| `medal_ops/history/` | snapshots `sync` records, so `digest` can show change over time |
 
-The `.ipynb` files are the source for every notebook. Edit them directly and run
-them on Kaggle before publishing a claim about results.
+The `.ipynb` files are the source for every notebook. Edit them directly, and run them on Kaggle before publishing a claim about results.
 
 ## Setup
 
@@ -36,16 +52,25 @@ git clone https://github.com/gr8monk3ys/kaggle.git && cd kaggle
 python3 -m venv .venv && . .venv/bin/activate
 pip install pytest pytest-cov pytest-mock requests pyyaml numpy pandas scikit-learn "kaggle<2"
 ./manage.sh build-datasets      # dataset CSVs are generated, not committed
-python -m pytest -q
+python -m pytest -q             # offline: Kaggle is an in-memory fake
 ```
 
-For anything that talks to Kaggle, create a token at
-[kaggle.com/settings](https://www.kaggle.com/settings) → API → *Create New
-Token*, save it as `~/.kaggle/kaggle.json`, and `chmod 600` it. Never commit it.
+For anything that talks to Kaggle, create a token at [kaggle.com/settings](https://www.kaggle.com/settings) (API, *Create New Token*), save it as `~/.kaggle/kaggle.json`, and `chmod 600` it. Never commit it.
 
 ## Commands
 
-`./manage.sh help` lists everything. The ones that matter:
+`./manage.sh help` lists everything. These need no account:
+
+```bash
+./manage.sh validate                 # metadata, declared files present, no credentials
+./manage.sh dataset-usability        # scores each dataset against Kaggle's checklist
+./manage.sh preflight --no-pytest    # the CI gate, without the tests
+```
+
+A dataset is never published without the files its metadata declares. The Kaggle client refuses an incomplete folder whichever command asks.
+
+<details>
+<summary>Publishing, competing and tracking</summary>
 
 **Publish**
 
@@ -57,9 +82,6 @@ Token*, save it as `~/.kaggle/kaggle.json`, and `chmod 600` it. Never commit it.
 | `build-datasets [name ...]` | Regenerates dataset CSVs from each seeded `create_dataset.py` |
 | `publish-datasets [--apply]` | Publishes datasets that pass the usability gate (dry run without `--apply`) |
 | `dataset-usability` | Scores each dataset against Kaggle's usability checklist |
-
-A dataset is never published without the files its metadata declares; the Kaggle
-client refuses an incomplete folder whichever command asks.
 
 **Compete**
 
@@ -82,41 +104,25 @@ client refuses an incomplete folder whichever command asks.
 | `status` / `votes` | Live notebook and dataset listing, with distance to each medal |
 | `preflight` | The CI gate: validate, doctor, dataset usability, tests |
 
-## Datasets
+The two real datasets refresh with their own `fetch_dataset.py`. The GitHub one needs `gh auth login`; the Federal Register needs no key.
 
-Most datasets here are synthetic and say so in their README; their CSVs are
-rebuilt byte for byte by `./manage.sh build-datasets`, so they are not
-committed. Two are exceptions, real snapshots that cannot be regenerated
-later, so their CSVs are committed as source: `datasets/github-ml-repos/`
-(GitHub's API, `fetch_dataset.py`, needs `gh auth login`) and
-`datasets/federal-register/` (the Federal Register API, `fetch_dataset.py`, no
-key).
+</details>
 
-## Automation
+<details>
+<summary>What runs on GitHub</summary>
 
 | Workflow | When | What |
 |----------|------|------|
-| [`ci.yml`](./.github/workflows/ci.yml) | Every push and PR | Builds the datasets, runs `preflight --no-pytest`, the test suite with coverage, and smoke runs |
-| [`medal-ops-health.yml`](./.github/workflows/medal-ops-health.yml) | Weekly and on push to `main` | Doctor, dataset usability and a dry-run sync; opens an issue on failure and closes it on recovery |
+| [`ci.yml`](./.github/workflows/ci.yml) | Every pull request, and pushes to `main` | Builds the datasets, runs `preflight --no-pytest`, the test suite with coverage, and smoke runs |
+| [`medal-ops-health.yml`](./.github/workflows/medal-ops-health.yml) | Weekly | Doctor, dataset usability and a dry-run sync; opens an issue on failure and closes it on recovery |
 | [`telemetry.yml`](./.github/workflows/telemetry.yml) | Weekly | Live sync and scout refresh, proposed as a PR |
 | [`live-smoke.yml`](./.github/workflows/live-smoke.yml) | Manual | Authenticated, non-mutating publish checks |
 | `security-baseline.yml`, `semgrep.yml` | Scheduled | Security scans |
 
-The scheduled jobs need a `KAGGLE_API_TOKEN` (or `KAGGLE_USERNAME` +
-`KAGGLE_KEY`) repository secret. If Kaggle rejects the key, they warn and run
-offline instead of failing; rotate the secret to restore live data.
+The scheduled jobs need a `KAGGLE_API_TOKEN` (or `KAGGLE_USERNAME` + `KAGGLE_KEY`) repository secret. If Kaggle rejects the key, they warn and run offline instead of failing; rotate the secret to restore live data.
 
-## Tests
-
-```bash
-./manage.sh build-datasets
-./manage.sh preflight --no-pytest
-python -m pytest -q
-```
-
-The suite runs offline: Kaggle is replaced by an in-memory fake client, so no
-test needs credentials or a network.
+</details>
 
 ## License
 
-[MIT](./LICENSE). Copyright (c) 2026 gr8monk3ys.
+[MIT](./LICENSE) for the code. Each dataset has its own licence, in its `dataset-metadata.json`.
